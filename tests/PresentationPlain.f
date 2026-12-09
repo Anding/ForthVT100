@@ -10,6 +10,10 @@ PLAIN-PRESENTATION
     s" This sentence demonstrates plain width-controlled wrapping without terminal control sequences." .wrap
     s" Diagnostic output" .D>
     s" Error output" .E>
+    SILENT-RUNNING
+    s" Telegram while silent" .T>
+    s" Ordinary output while silent must stay hidden" .>
+    DIAGNOSTICS
     s" This transient status must not be redirected" ...>
     -...
     ." Cursor controls " 40 vt.column ." remain plain" cr

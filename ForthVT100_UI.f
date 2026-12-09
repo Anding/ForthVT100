@@ -33,6 +33,13 @@ defer vt.label-on
 defer vt.label-off
 defer vt.emphasis-on
 defer vt.emphasis-off
+defer vt.telegram-on
+defer vt.telegram-off
+
+defer vt.telegram ( caddr u -- )
+\ Optional plain-text telegram destination, independent of report.level.
+\ A connected operator display installs its sink; ordinary terminal use drops it.
+assign 2drop to-do vt.telegram
 
 assign vt.red to-do vt.err-on
 assign vt.default to-do vt.err-off
@@ -54,6 +61,8 @@ assign vt.cyan to-do vt.label-on
 assign vt.default to-do vt.label-off
 assign vt.bold to-do vt.emphasis-on
 assign vt.bold_off to-do vt.emphasis-off
+:noname vt.bold vt.yellow ; to-do vt.telegram-on
+assign vt.reset to-do vt.telegram-off
 assign vt.cyan to-do table.line-format
 assign vt.default to-do table.text-format
 
@@ -88,6 +97,14 @@ s" " $value vt.str01
     else
         2drop
     then
+;
+
+: .T> ( caddr u -- )
+\ Print one important, brief user message even in SILENT-RUNNING. Forward only
+\ its original text to the optional display, never the PC terminal's styling.
+    -...
+    2dup vt.telegram-on type vt.telegram-off cr
+    vt.telegram
 ;
 
 : .E> ( caddr u -- )

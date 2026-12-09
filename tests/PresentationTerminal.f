@@ -6,6 +6,9 @@ TERMINAL-PRESENTATION
     s" Waiting for exposure" ...>
     -...
     s" Exposure complete" .OK>
+    SILENT-RUNNING
+    s" Important terminal telegram" .T>
+    DIAGNOSTICS
     0 8 1 table
     row |h s" State" LJ. |h s" Value" LJ.
     row |f |f

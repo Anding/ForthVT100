@@ -57,6 +57,16 @@ JUST-ERRORS
 SILENT-RUNNING
 ```
 
+## Telegram output
+
+`.T> ( caddr u -- )` prints an important, brief operator message regardless of `report.level`, including `SILENT-RUNNING`. It uses bold yellow styling on a terminal and ordinary text under redirection. Ordinary, diagnostic and error output keep their existing filtering.
+
+```forth
+s" Lock all four screws, then confirm." .T>
+```
+
+The `vt.telegram ( caddr u -- )` defer receives only the original message text, not terminal escape sequences. Its default action is `2drop`; an optional operator display can install a forwarding action without intercepting other terminal output. `vt.telegram-on` and `vt.telegram-off` control PC-terminal styling like the existing presentation words.
+
 ## Optional channel logs
 
 File logging is independent of terminal presentation and is off by default:

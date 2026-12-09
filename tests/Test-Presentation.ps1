@@ -45,6 +45,7 @@ $required = @(
     'width-controlled wrapping',
     'Diagnostic output',
     'Error output',
+    'Telegram while silent',
     'Cursor controls remain plain',
     '+-- Camera',
     'Model',
@@ -70,6 +71,9 @@ if (-not $plainBody.Contains('[DEBUG] Diagnostic output')) {
 
 if ($plainBody.Contains('This transient status must not be redirected')) {
     throw 'Transient status leaked into redirected output.'
+}
+if ($plainBody.Contains('Ordinary output while silent must stay hidden')) {
+    throw 'Telegram output changed ordinary report-level filtering.'
 }
 
 $panel = [regex]::Match(
@@ -107,6 +111,9 @@ $terminalText = [regex]::Replace(
 
 if (-not $terminalText.Contains('[OK] Exposure complete')) {
     throw 'Terminal presentation is missing the success indicator.'
+}
+if (-not $terminalBody.Contains("$([char]27)[1m$([char]27)[33mImportant terminal telegram")) {
+    throw 'Terminal telegram was not highlighted independently of report.level.'
 }
 
 $inputSource = Join-Path $PSScriptRoot 'PresentationInput.f'
