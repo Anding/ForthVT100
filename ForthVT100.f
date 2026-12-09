@@ -22,6 +22,16 @@ previous
 0 value vt.terminal-input
 0 value vt.terminal-output
 
+defer vt.operator-key? ( -- flag )
+\ Optional operator-display input, separate from redirected command stdin.
+\ A connected character adapter installs readiness and consumption together.
+assign false to-do vt.operator-key?
+
+defer vt.operator-key ( -- char )
+\ Consume a character reported ready by vt.operator-key?. No adapter means
+\ no ready character; the default returns zero without reading command input.
+:noname 0 ; to-do vt.operator-key
+
 : AUTO-PRESENTATION ( -- )
     vt.detect-terminal-input  -> vt.terminal-input
     vt.detect-terminal-output -> vt.terminal-output

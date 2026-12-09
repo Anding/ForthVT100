@@ -67,6 +67,10 @@ s" Lock all four screws, then confirm." .T>
 
 The `vt.telegram ( caddr u -- )` defer receives only the original message text, not terminal escape sequences. Its default action is `2drop`; an optional operator display can install a forwarding action without intercepting other terminal output. `vt.telegram-on` and `vt.telegram-off` control PC-terminal styling like the existing presentation words.
 
+`vt.operator-key? ( -- flag )` and `vt.operator-key ( -- char )` provide the optional display's separate input queue. Their defaults report no input and return zero. Readiness does not consume a character; call the character word only after readiness. Exposure/wait monitors may poll this queue even when command stdin is redirected, then poll physical `KEY?`/`KEY` only when `vt.terminal-input` permits it. A connected terminal adapter also merges this queue into ordinary `KEY?`/`KEY` for interactive prompts.
+
+`Tab5Terminal.f` is an explicitly loaded adapter for the AstroViewers TAB5 host's optional loopback TCP endpoint (default port 47651). It never opens USB. Its source documents the connection and response-layout words; AstroImagingInForth's command reference lists operator syntax. `tab5-connect` installs the hooks only after connection, and `tab5-disconnect` or host loss restores the preceding actions. `Tab5Terminal_test.f` checks queue/layout behavior; `tests\Test-Tab5Connection.ps1` exercises real loopback framing and standard input, with `-ImagingVocabulary` also checking redirected exposure input.
+
 ## Optional channel logs
 
 File logging is independent of terminal presentation and is off by default:
