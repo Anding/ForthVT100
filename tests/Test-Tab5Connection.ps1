@@ -128,7 +128,7 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Imaging vocabulary did not load.' }
     }
     $loadAdapter = if ($ImagingVocabulary) { '' } else { "s`" $root\Tab5Terminal.f`" included " }
-    & $Controller Send -Session $session "${loadAdapter}$port -> tab5.port"
+    & $Controller Send -Session $session "${loadAdapter}$port -> Tab5.port"
     if ($LASTEXITCODE -ne 0) { throw 'Adapter did not load.' }
     & $Controller Test -Session $session (Join-Path $PSScriptRoot 'Tab5Connection.f') -TestTimeoutSeconds 30
     if ($LASTEXITCODE -ne 0) { throw 'Forth TAB5 connection regression failed.' }
