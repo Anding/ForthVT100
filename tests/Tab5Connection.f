@@ -31,7 +31,16 @@ ACTION-OF vt.telegram value tab5.test.original-telegram
 ;
 
 Tstart
-T{ tab5-connect }T true ==
+tab5.port -> Tab5.telegram-port
+[defined] tab5-device [if]
+\ Exercise the common lifecycle with every equipment device disabled.
+OFF -> camera-device OFF -> wheel-device OFF -> focuser-device
+OFF -> mount-device OFF -> lightbox-device ON -> tab5-device
+T{ connect tab5.handle 0<> }T true ==
+configure check .devices
+[else]
+T{ add-tab5 tab5.handle 0<> }T true ==
+[then]
 tab5-buttons
 'C' s" Continue" tab5-button
 'X' s" Cancel" tab5-button
@@ -60,6 +69,8 @@ T{ ACTION-OF KEY }T tab5.test.original-key ==
 T{ ACTION-OF KEY? }T tab5.test.original-key? ==
 T{ ACTION-OF vt.telegram }T tab5.test.original-telegram ==
 T{ vt.operator-key? }T false ==
+[defined] tab5-device [if] disconnect [else] remove-tab5 [then]
+T{ tab5.handle }T 0 ==
 0 -> tab5.port
 T{ tab5-connect }T false ==
 T{ ACTION-OF KEY }T tab5.test.original-key ==

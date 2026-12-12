@@ -71,6 +71,8 @@ The `vt.telegram ( caddr u -- )` defer receives only the original message text, 
 
 `Tab5Terminal.f` is an explicitly loaded adapter for the AstroViewers TAB5 host's optional loopback TCP endpoint (default port 47651). It never opens USB. Its source documents the connection and response-layout words; AstroImagingInForth's command reference lists operator syntax. `tab5-connect` installs the hooks only after connection, and `tab5-disconnect` or host loss restores the preceding actions. `Tab5Terminal_test.f` checks queue/layout behavior; `tests\Test-Tab5Connection.ps1` exercises real loopback framing and standard input, with `-ImagingVocabulary` also checking redirected exposure input.
 
+The normal device interface is `add-tab5`, `remove-tab5`, `configure-tab5` and `check-tab5`. `Tab5.telegram-port` configures the local endpoint; `Tab5.COM` is publication metadata for the USB-owning host. AstroImagingInForth integrates these words through its `tab5-device` participation flag. The lower-level `tab5-connect`/`tab5-disconnect` words remain available.
+
 ## Optional channel logs
 
 File logging is independent of terminal presentation and is off by default:

@@ -16,6 +16,8 @@ Extern: void PASCAL GetSystemTimeAsFileTime( void * filetime );
 
 0 value tab5.handle
 47651 value tab5.port
+0 value Tab5.COM                    \ USB port published for the single viewer host.
+47651 value Tab5.telegram-port      \ Configured local viewer endpoint.
 0 value tab5.installed
 0 value tab5.generation
 0 value tab5.generation-high
@@ -242,4 +244,32 @@ create tab5.button-wire 64 allot
     0 -> tab5.received
     tab5-buttons tab5-show-buttons
     tab5.handle 0<>
+;
+
+: configure-tab5 ( -- )
+\ Apply the configured endpoint for the next connection; changing a live host's
+\ port requires an explicit remove/add and a corresponding host restart.
+    Tab5.telegram-port -> tab5.port
+;
+
+: add-tab5 ( -- )
+\ Attach the configured viewer endpoint, like other add-device words. The
+\ viewer owns USB; this installs only telegram and character-input hooks.
+    configure-tab5 tab5-connect drop
+;
+
+: remove-tab5 ( -- )
+\ Release this operator connection and restore terminal hooks, not the USB host.
+    tab5-disconnect
+;
+
+: check-tab5 ( -- )
+\ Report the local viewer connection without claiming a physical USB handshake.
+\ USB readiness and frame acknowledgements remain the viewer host's reports.
+    tab5.poll
+    s" TAB5 viewer" panel{
+    s" Telegram port" Tab5.telegram-port (.) .field
+    s" Connection" tab5.handle if s" connected" else s" disconnected" then .field
+    s" USB status" s" See viewer host" .field
+    }panel
 ;
