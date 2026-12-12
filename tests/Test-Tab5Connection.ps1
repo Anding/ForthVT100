@@ -61,11 +61,14 @@ $job = Start-Job -ScriptBlock {
             switch ($packet.Kind) {
                 0x104 {
                     $text = [Text.Encoding]::UTF8.GetString($packet.Bytes)
+                    if ($text.Contains("`r")) { throw 'Telegram contains an unnormalized CR.' }
                     $telegrams.Add($text)
                     if ($text -eq 'Confirm locking screws.') {
                         Send-Key $stream $generation ([byte][char]'C')
                     } elseif ($text -eq 'Test finished.') {
-                        if ($commits -ne 3 -or $telegrams.Count -ne 2) {
+                        $grid = "Adjust tilt:`n-0.25 | +0.25`n------+------`n-0.25 | +0.25`nC - confirmed; L - limit reached; X - exit"
+                        if ($commits -ne 3 -or $telegrams.Count -ne 4 -or
+                            $telegrams[0] -ne $grid -or $telegrams[1] -ne "Before`nAfter") {
                             throw 'Unexpected layout/telegram count.'
                         }
                         Write-Output 'TAB5 loopback protocol passed.'

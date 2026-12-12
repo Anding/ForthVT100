@@ -46,6 +46,16 @@ Tab5.buttons
 'X' s" Cancel" Tab5.button
 Tab5.show-buttons
 SILENT-RUNNING
+\ VFX escaped newlines are CRLF; the wire must contain only LF, including the grid.
+[defined] sensor.movement-message [if]
+4 -> sensor.count 0 -> sensor.axis
+-25 0 sensor.request ! 25 1 sensor.request !
+-25 2 sensor.request ! 25 3 sensor.request !
+sensor.movement-message sensor.message .T>
+[else]
+s\" Adjust tilt:\n-0.25 | +0.25\n------+------\n-0.25 | +0.25\nC - confirmed; L - limit reached; X - exit" .T>
+[then]
+s\" Before\rAfter" .T>
 s" Confirm locking screws." .T>
 T{ Tab5.test-wait }T true ==
 T{ KEY? }T true ==

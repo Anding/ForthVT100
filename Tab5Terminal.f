@@ -32,6 +32,7 @@ Extern: void PASCAL GetSystemTimeAsFileTime( void * filetime );
 create Tab5.layout 512 allot
 create Tab5.send-buffer 4116 allot
 create Tab5.receive-buffer 4116 allot
+create Tab5.text-buffer 1024 allot
 create Tab5.address 16 allot
 create Tab5.generation-bytes 8 allot
 create Tab5.button-wire 64 allot
@@ -79,10 +80,23 @@ create Tab5.button-wire 64 allot
     true
 ;
 
-: Tab5.telegram ( caddr u -- )
+: Tab5.telegram { caddr u | used char previous -- }
 \ Forward only explicitly designated telegram text. Local .T> output is
 \ already complete and remains visible if no display host is connected.
-    $104 Tab5.send drop
+\ Normalize CRLF and bare CR to LF for the viewer's plain-text protocol.
+    Tab5.handle 0= if exit then
+    u 4096 > if s" TAB5 message exceeds local limit" .E> exit then
+    0 -> used 0 -> previous
+    u 0 ?do
+        caddr i + c@ -> char
+        char 10 = previous 13 = and 0= if
+            used 1024 >= if s" TAB5 telegram exceeds text limit" .E> unloop exit then
+            char 13 = if 10 else char then Tab5.text-buffer used + c!
+            used 1+ -> used
+        then
+        char -> previous
+    loop
+    Tab5.text-buffer used $104 Tab5.send drop
 ;
 
 : Tab5.buttons { | low high -- }
